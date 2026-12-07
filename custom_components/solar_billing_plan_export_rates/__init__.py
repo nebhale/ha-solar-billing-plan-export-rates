@@ -120,7 +120,7 @@ class SolarBillingPlanExportRatesData:
         """Update device info."""
         dr.async_get(self.hass).async_get_or_create(
             config_entry_id=self.entry.entry_id,
-            **self.device_info,
+            **self.device_info.as_dict(),
         )
 
     def values(self, now: datetime | None = None) -> RateValues | None:

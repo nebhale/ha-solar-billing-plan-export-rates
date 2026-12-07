@@ -10,6 +10,8 @@ eligible export bonus credits.
 
 ## Installation
 
+Requires Home Assistant 2026.12.0 or later.
+
 ### HACS
 
 1. Add this repository to HACS as a custom repository.
@@ -52,9 +54,9 @@ Generate the compact rate table from PG&E CSV files:
 python scripts/generate_rates.py /path/to/PGE-Solar-Billing-Plan-Export-Rates
 ```
 
-Keep the `homeassistant` and `pytest-homeassistant` versions aligned when
-updating dependencies. The official pytest plugin enables custom integrations
-automatically.
+Update `pytest-homeassistant` to upgrade the test environment. The plugin
+pins compatible versions of Home Assistant and pytest in `uv.lock` and
+enables custom integrations automatically.
 
 Run validation:
 

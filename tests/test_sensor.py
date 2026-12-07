@@ -6,7 +6,7 @@ from unittest.mock import patch
 from homeassistant.components.sensor import ATTR_STATE_CLASS, SensorStateClass
 from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT, STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from custom_components.solar_billing_plan_export_rates.const import (
     DOMAIN,
@@ -126,7 +126,9 @@ async def test_options_are_used(hass: HomeAssistant) -> None:
     assert state.attributes["vintage"] == "NBT25"
 
 
-async def test_setup_creates_device(hass: HomeAssistant) -> None:
+async def test_setup_creates_device(
+    hass: HomeAssistant, device_registry: dr.DeviceRegistry
+) -> None:
     """Test setup creates a device."""
     entry = make_config_entry()
     entry.add_to_hass(hass)
@@ -134,4 +136,5 @@ async def test_setup_creates_device(hass: HomeAssistant) -> None:
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 
-    assert entry.runtime_data.device_info["identifiers"] == {(DOMAIN, DOMAIN)}
+    devices = dr.async_entries_for_config_entry(device_registry, entry.entry_id)
+    assert [device.identifiers for device in devices] == [{(DOMAIN, DOMAIN)}]

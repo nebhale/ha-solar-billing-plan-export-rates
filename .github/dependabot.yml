@@ -7,8 +7,14 @@ updates:
       day: monday
       time: "09:00"
       timezone: America/Los_Angeles
+    ignore:
+      # pytest-homeassistant selects the exact Home Assistant version in uv.lock.
+      - dependency-name: homeassistant
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
     groups:
-      # The test plugin pins Home Assistant and pytest packages; update them together.
       home-assistant:
         patterns:
           - homeassistant
