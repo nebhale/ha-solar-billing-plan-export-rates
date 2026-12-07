@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Los_Angeles
     groups:
       # The test plugin pins Home Assistant and pytest packages; update them together.
       home-assistant:
@@ -27,6 +30,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Los_Angeles
     groups:
       github-actions:
         patterns:
