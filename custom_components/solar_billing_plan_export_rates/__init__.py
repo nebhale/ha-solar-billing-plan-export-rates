@@ -118,12 +118,9 @@ class SolarBillingPlanExportRatesData:
     @callback
     def _async_update_device_info(self) -> None:
         """Update device info."""
-        info = self.device_info
-        # Older Home Assistant versions return a plain dict for DeviceInfo.
-        fields = info.as_dict() if hasattr(info, "as_dict") else info
         dr.async_get(self.hass).async_get_or_create(
             config_entry_id=self.entry.entry_id,
-            **fields,
+            **self.device_info.as_dict(),
         )
 
     def values(self, now: datetime | None = None) -> RateValues | None:

@@ -10,6 +10,8 @@ eligible export bonus credits.
 
 ## Installation
 
+Requires Home Assistant 2026.12.0 or later.
+
 ### HACS
 
 1. Add this repository to HACS as a custom repository.
