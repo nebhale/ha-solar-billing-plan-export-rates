@@ -1,0 +1,36 @@
+tests/test_rates.py
+  s_2e6ddbbab55ee8::t_1c32375929300d 6-7,10,15,86-98,102-116,118-158,181-186
+  s_2e6ddbbab55ee8::t_f917ddfba1bf68 99-101,117
+scripts/generate_rates.py
+  s_2e6ddbbab55ee8::t_6240fbeb57f52d 53
+  s_2e6ddbbab55ee8::t_1a77f2cb7f63a7 10,16-22,28,97-120,123-127,131
+  s_2e6ddbbab55ee8::t_cfe185a6fdc35f 52,54
+custom_components/solar_billing_plan_export_rates/const.py
+  s_2e6ddbbab55ee8::t_95fb62d0681f51 29
+custom_components/solar_billing_plan_export_rates/rates.py
+  s_2e6ddbbab55ee8::t_95fb62d0681f51 32,49-52,193-194
+README.md
+  s_2e6ddbbab55ee8::t_281ff593d3359a 28-48,67-68,74-77
+  s_2e6ddbbab55ee8::t_6aa49ec0794447 78
+tests/test_generate_rates.py
+  s_2e6ddbbab55ee8::t_e8065525bd8e05 1-5,15-37
+  s_2e6ddbbab55ee8::t_db71984e4647d4 6-14
+tests/test_config_flow.py
+  s_2e6ddbbab55ee8::t_1c32375929300d 55,63,72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "508d35b48a230f8be2e8f26ba17210c041077e3a",
+  "prompts": {},
+  "sessions": {
+    "s_2e6ddbbab55ee8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a03e-7019-76d0-9f1c-b7375352be6d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ben Hale <nebhale@nebhale.com>"
+    }
+  }
+}
