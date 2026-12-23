@@ -1,0 +1,23 @@
+custom_components/solar_billing_plan_export_rates/manifest.json
+  s_2e6ddbbab55ee8::t_0d3776420ab751 15
+pyproject.toml
+  s_2e6ddbbab55ee8::t_0d3776420ab751 3
+uv.lock
+  s_2e6ddbbab55ee8::t_b58b984e6719bb 948
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7b3790f4cee12a4e0347ff47bc6ff1e48f205b70",
+  "prompts": {},
+  "sessions": {
+    "s_2e6ddbbab55ee8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a03e-7019-76d0-9f1c-b7375352be6d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ben Hale <nebhale@nebhale.com>"
+    }
+  }
+}
