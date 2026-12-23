@@ -7,17 +7,25 @@ import csv
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 import gzip
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
 
 SCALE = 100000
-DATA_VERSION = "PGE-SBP-Export-Rates-2026-07"
+DATA_VERSION = "PGE-SBP-Export-Rates-2026-11"
+FLOATING_START = datetime(2025, 1, 1, 8, tzinfo=UTC)
+FLOATING_UPDATE = datetime(2027, 1, 1, 8, tzinfo=UTC)
+# SHA-256 of the 2025-26 NBT00 hourly pairs in PGE-SBP-Export-Rates-2026-07.
+FLOATING_HISTORY_SHA256 = (
+    "88958a000448ed36b36422f606c69f476f19204d65b6d6961877c711670f90e6"
+)
 CSV_FILES = {
     "NBT23": "PG&E NBT EEC Values 2023 Vintage.csv",
     "NBT24": "PG&E NBT EEC Values 2024 Vintage.csv",
     "NBT25": "PG&E NBT EEC Values 2025 Vintage.csv",
     "NBT26": "PG&E NBT EEC Values 2026 Vintage.csv",
+    "NBT27": "PG&E NBT EEC Values 2027 Vintage.csv",
     "NBT00": "PG&E NBT EEC Values Floating Vintage.csv",
 }
 
@@ -41,7 +49,9 @@ def component_from_rin(rin: str) -> int:
 def scaled_value(value: str) -> int:
     """Return a scaled integer rate value."""
     decimal_value = Decimal(value)
-    if max(0, -decimal_value.as_tuple().exponent) > 5:
+    if not decimal_value.is_finite():
+        raise ValueError(f"Non-finite rate: {value}")
+    if int(decimal_value.as_tuple().exponent) < -5:
         raise ValueError(f"Value has more than five decimal places: {value}")
     return int(decimal_value * SCALE)
 
@@ -84,15 +94,41 @@ def read_vintage(path: Path, expected_vintage: str) -> dict[str, Any]:
     }
 
 
+def merge_floating_history(
+    nbt25: dict[str, Any], floating: dict[str, Any]
+) -> dict[str, Any]:
+    """Restore the 2025-26 hours omitted from PG&E's new floating CSV."""
+    if datetime.fromisoformat(nbt25["start_utc"]) != FLOATING_START:
+        raise ValueError("Expected NBT25 to start at midnight PST on January 1, 2025")
+    if datetime.fromisoformat(floating["start_utc"]) != FLOATING_UPDATE:
+        raise ValueError("Expected NBT00 to start at midnight PST on January 1, 2027")
+
+    # NBT25 contains an exact copy of the previous NBT00 history. Verify it
+    # before reuse so a revised CSV cannot silently change historical rates.
+    hours = (FLOATING_UPDATE - FLOATING_START) // timedelta(hours=1)
+    history = nbt25["hourly"][:hours]
+    raw = json.dumps(history, separators=(",", ":")).encode()
+    if hashlib.sha256(raw).hexdigest() != FLOATING_HISTORY_SHA256:
+        raise ValueError("NBT25 no longer matches the archived NBT00 rates for 2025-26")
+
+    return {
+        "start_utc": FLOATING_START.isoformat(),
+        "end_utc": floating["end_utc"],
+        "hourly": history + floating["hourly"],
+    }
+
+
 def build_data(source: Path) -> dict[str, Any]:
     """Build compact rate data."""
+    vintages = {
+        vintage: read_vintage(source / filename, vintage)
+        for vintage, filename in CSV_FILES.items()
+    }
+    vintages["NBT00"] = merge_floating_history(vintages["NBT25"], vintages["NBT00"])
     return {
         "data_version": DATA_VERSION,
         "scale": SCALE,
-        "vintages": {
-            vintage: read_vintage(source / filename, vintage)
-            for vintage, filename in CSV_FILES.items()
-        },
+        "vintages": vintages,
     }
 
 
