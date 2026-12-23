@@ -27,9 +27,27 @@ Assistant `custom_components` directory and restart Home Assistant.
 
 ## Configuration
 
-The default setup uses `NBT26` and `PG&E Bundled`. The config flow also supports
-Marin Clean Energy and the published NBT vintages `NBT23`, `NBT24`, `NBT25`,
-`NBT26`, and `NBT00`.
+The default setup uses `NBT26` and `PG&E Bundled`. You can also select Marin
+Clean Energy as your generation provider.
+
+- For a nine-year lock-in, select the year of your completed interconnection
+  application (`NBT23` through `NBT27`). The lock-in starts when you receive
+  permission to operate. The integration reports `configured_vintage` and
+  does not track your individual expiration date.
+- Select `NBT00` for floating rates, including after your lock-in expires.
+  Under [PG&E's tariff, sheet 10](https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_NBT.pdf#page=10),
+  applications after December 31, 2027 use floating rates. The `NBT28` CSV
+  therefore has no separate lock-in option.
+
+For `NBT00`, the sensor's `rate_status` is `actual` for 2025 through 2027
+and `illustrative` from January 1, 2028, Pacific time. PG&E's archive README
+still lists only 2025 and 2026. The tariff uses the same avoided costs for
+2027 floating rates and 2027 applications, and both CSVs match
+[PG&E's 2027 price sheet](https://www.pge.com/assets/pge/docs/vanities/PGE-EEC-Price-Sheets.zip)
+for every hour of 2027.
+
+For eligible residential customers on `NBT27`, [MCE's Energy Export Bonus](https://mcecleanenergy.org/solar-billing-plan/)
+is $0.004/kWh for standard service or $0.018/kWh for low-income customers.
 
 The integration exposes component sensors and an all-in export-rate sensor.
 Annual cash-out, net surplus compensation settlement, and storage credits are
@@ -48,11 +66,17 @@ custom_components/solar_billing_plan_export_rates/
   sensor.py
 ```
 
-Generate the compact rate table from PG&E CSV files:
+Extract [PG&E's November 2026 export rates](https://www.pge.com/assets/pge/docs/vanities/PGE-Solar-Billing-Plan-Export-Rates.zip)
+and run the generator on the directory containing the CSV files.
 
 ```bash
 python scripts/generate_rates.py /path/to/PGE-Solar-Billing-Plan-Export-Rates
 ```
+
+The floating CSV starts at 08:00 UTC on January 1, 2027. The generator
+recovers the preceding 17,520 hours from `NBT25` and checks them against
+the SHA-256 digest of the 2025–26 `NBT00` values in the July 2026 bundle.
+This lets you rebuild the table without an earlier copy of the ZIP.
 
 Update `pytest-homeassistant` to upgrade the test environment. The plugin
 pins compatible versions of Home Assistant and pytest in `uv.lock` and

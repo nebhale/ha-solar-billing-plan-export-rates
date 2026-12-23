@@ -29,6 +29,7 @@ type RateComponent = Literal[
 
 DATA_PATH = Path(__file__).with_name("data") / "rates.json.gz"
 CARE_FERA_END_UTC = datetime(2029, 1, 1, 8, tzinfo=UTC)
+FLOATING_ILLUSTRATIVE_FROM_UTC = datetime(2028, 1, 1, 8, tzinfo=UTC)
 MCE_SOLAR_BONUS_PERCENT = Decimal("0.10")
 MONEY_QUANTUM = Decimal("0.00001")
 
@@ -44,6 +45,10 @@ ENERGY_EXPORT_BONUSES = {
     "NBT26": {
         ENERGY_EXPORT_BONUS_STANDARD: Decimal("0.009"),
         ENERGY_EXPORT_BONUS_LOW_INCOME: Decimal("0.036"),
+    },
+    "NBT27": {
+        ENERGY_EXPORT_BONUS_STANDARD: Decimal("0.004"),
+        ENERGY_EXPORT_BONUS_LOW_INCOME: Decimal("0.018"),
     },
 }
 
@@ -183,10 +188,10 @@ class RateData:
 
     def _rate_status(self, vintage: str, hour_start: datetime) -> str:
         """Return a diagnostic status for the looked-up rate."""
-        if vintage == "NBT00" and hour_start >= datetime(2027, 1, 1, 8, tzinfo=UTC):
-            return "illustrative"
         if vintage != "NBT00":
             return "configured_vintage"
+        if hour_start >= FLOATING_ILLUSTRATIVE_FROM_UTC:
+            return "illustrative"
         return "actual"
 
 

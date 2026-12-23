@@ -52,7 +52,7 @@ async def test_user_flow_defaults(hass: HomeAssistant) -> None:
 
 
 async def test_user_flow_mce(hass: HomeAssistant) -> None:
-    """Test user flow supports Marin Clean Energy."""
+    """Test user flow supports Marin Clean Energy for 2027 applications."""
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": SOURCE_USER}
     )
@@ -60,7 +60,7 @@ async def test_user_flow_mce(hass: HomeAssistant) -> None:
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         {
-            CONF_VINTAGE: "NBT25",
+            CONF_VINTAGE: "NBT27",
             CONF_GENERATION_PROVIDER: GENERATION_PROVIDER_MCE,
             CONF_CUSTOMER_SEGMENT: CUSTOMER_SEGMENT_RESIDENTIAL,
             CONF_ENERGY_EXPORT_BONUS: ENERGY_EXPORT_BONUS_STANDARD,
@@ -69,6 +69,7 @@ async def test_user_flow_mce(hass: HomeAssistant) -> None:
     )
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_VINTAGE] == "NBT27"
     assert result["data"][CONF_GENERATION_PROVIDER] == GENERATION_PROVIDER_MCE
 
 
