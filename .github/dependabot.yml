@@ -4,7 +4,7 @@ updates:
     directory: /
     schedule:
       interval: daily
-      time: "09:00"
+      time: "03:00"
       timezone: America/Los_Angeles
     ignore:
       # pytest-homeassistant selects the exact Home Assistant version in uv.lock.
@@ -35,7 +35,7 @@ updates:
     directory: /
     schedule:
       interval: daily
-      time: "09:00"
+      time: "03:00"
       timezone: America/Los_Angeles
     groups:
       github-actions:
