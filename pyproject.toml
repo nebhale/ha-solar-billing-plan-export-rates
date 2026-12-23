@@ -273,7 +273,7 @@ lint = [
 ]
 test = [
     "pytest-cov==7.1.0",
-    "pytest-homeassistant==2026.12.2",
+    "pytest-homeassistant==2026.12.3",
 ]
 
 [tool.pylint.MAIN]
