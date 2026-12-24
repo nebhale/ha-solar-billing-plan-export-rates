@@ -267,7 +267,7 @@ package = false
 [dependency-groups]
 lint = [
     "mypy==2.5.0",
-    "pylint==4.2.0",
+    "pylint==4.2.1",
     "pylint-per-file-ignores==4.0.0",
     "ruff==0.17.8",
 ]
